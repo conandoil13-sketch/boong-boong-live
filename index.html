@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="붕붕 라이브 - 캔버스 기반 2D 세로형 횡스크롤 웹게임" />
+    <title>붕붕 라이브</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-card">
+        <header class="game-header">
+          <div>
+            <p class="eyebrow">Vertical Flying Game</p>
+            <h1>붕붕 라이브</h1>
+          </div>
+          <p class="header-copy">호흡 중심 플레이, 비상 붕붕 3회</p>
+        </header>
+
+        <section class="status-panel" aria-label="게임 상태">
+          <div class="status-item">
+            <span class="label">통과한 붕붕</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="status-item">
+            <span class="label">최고점수</span>
+            <strong id="bestScoreValue">0</strong>
+          </div>
+          <div class="status-item">
+            <span class="label">조작</span>
+            <strong id="inputModeValue">모드 선택 대기</strong>
+          </div>
+        </section>
+
+        <section class="meter-panel" aria-label="마이크 입력 세기">
+          <div class="meter-head">
+            <span class="meter-label">호흡</span>
+            <strong id="meterValue">0%</strong>
+          </div>
+          <div class="meter-track">
+            <div id="meterFill" class="meter-fill"></div>
+            <div id="meterThreshold" class="meter-threshold"></div>
+          </div>
+        </section>
+
+        <section class="game-stage-wrap">
+          <canvas
+            id="gameCanvas"
+            width="405"
+            height="720"
+            aria-label="붕붕 라이브 게임 화면"
+          ></canvas>
+
+          <div id="overlay" class="overlay">
+            <div class="overlay-card">
+              <p class="overlay-kicker">붕붕 라이브</p>
+              <h2 id="overlayTitle">숨 고르기</h2>
+              <p id="overlayMessage">
+                마이크로 시작합니다. 소리가 끊길 때만 비상 붕붕을 아껴 쓰세요.
+              </p>
+              <p id="overlayNotice" class="overlay-notice">
+                식케이의 호흡을 대신 책임지려면 마이크 권한이 필요합니다.
+              </p>
+              <div class="overlay-actions">
+                <button id="micModeButton" class="primary-button" type="button">마이크 시작</button>
+                <button id="startButton" class="primary-button hidden" type="button">한 번 더 붕붕</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="guide-panel" aria-label="게임 안내">
+          <p>노란 꿀벌 몸통에 얼굴이 붙은 캐릭터가 마이크 벽 사이를 통과하는 첫 번째 MVP입니다.</p>
+          <p>
+            <code>assets/images/player-face.png</code> 파일이 있으면 얼굴 이미지로 사용하고, 없으면
+            원형 placeholder로 표시됩니다.
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <script src="./js/main.js"></script>
+  </body>
+</html>
